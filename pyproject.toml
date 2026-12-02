@@ -1,9 +1,9 @@
 [project]
 name = "business-agent-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AI-powered business intelligence and decision support system."
 authors = [
-    { name = "Bimsara Yehan", email = "215715919+theyasassri@users.noreply.github.com" }
+    { name = "Yasassri Ekanayake", email = "215715919+theyasassri@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = []
