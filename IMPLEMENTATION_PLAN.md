@@ -468,10 +468,10 @@ Effort tags: S = under 0.5 day, M = about 1 day, L = 2-3 days.
 
 ### Phase 0 - Foundation (Days 1-3)
 
-- [ ] **P0.1 Repo and tooling (S).** Monorepo layout (Appendix A), `pyproject.toml` (uv or poetry), ruff, mypy, pytest, pre-commit, `Makefile`, `.env.example`, `CHANGELOG.md`, `docs/adr/`.
-  *Done when:* `make lint test` passes on empty skeleton.
-- [ ] **P0.2 Local infra (S).** `docker-compose.yml`: Postgres 16 + pgvector, Redis, backend, worker, beat. Healthchecks.
-  *Done when:* `docker compose up` yields healthy services.
+- [x] **P0.1 Repo and tooling (S).** Monorepo layout (Appendix A), `pyproject.toml` (uv or poetry), ruff, mypy, pytest, pre-commit, `Makefile`, `.env.example`, `CHANGELOG.md`, `docs/adr/`.
+  *Done when:* `make lint test` passes on empty skeleton. *(Completed 2026-12-02: `backend/` layout with `business_agent` package, `uv` + Python 3.12, `ruff`/`mypy`/`pytest` green, `ADR-001`–`ADR-004` added.)*
+- [x] **P0.2 Local infra (S).** `docker-compose.yml`: Postgres 16 + pgvector, Redis, backend, worker, beat. Healthchecks.
+  *Done when:* `docker compose up` yields healthy services. *(Completed 2026-12-03: `docker-compose.yml`, `.dockerignore`, and `infra/docker/backend.Dockerfile`; all 5 services healthy.)*
 - [ ] **P0.3 FastAPI skeleton (M).** App factory, settings (pydantic-settings), structured logging with `trace_id`, `/health`, error model, CORS, rate-limit middleware.
 - [ ] **P0.4 DB and migrations (M).** SQLAlchemy 2 + Alembic; migrate Section 5 core tables (user, CRM-lite, promises, invoices, memory, approvals, audit, llm_calls); enable RLS and test isolation.
   *Done when:* a test proves user A cannot read user B's rows through any repository.
