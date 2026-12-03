@@ -1,0 +1,103 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cos}
+      POSTGRES_DB: ${POSTGRES_DB:-cos}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-cos} -d $${POSTGRES_DB:-cos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://cos:cos@db:5432/cos}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Placeholder until P0.3 (FastAPI) replaces this with uvicorn
+    command: ["python", "-c", "import time, business_agent; print('backend ready'); time.sleep(86400)"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import business_agent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://cos:cos@db:5432/cos}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Placeholder until P1.5 (Celery) replaces this with celery worker
+    command: ["python", "-c", "import time, business_agent; print('worker ready'); time.sleep(86400)"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import business_agent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  beat:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://cos:cos@db:5432/cos}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Placeholder until P1.5 (Celery Beat) replaces this with celery beat
+    command: ["python", "-c", "import time, business_agent; print('beat ready'); time.sleep(86400)"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import business_agent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  redisdata:
