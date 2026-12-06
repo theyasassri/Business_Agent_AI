@@ -472,7 +472,7 @@ Effort tags: S = under 0.5 day, M = about 1 day, L = 2-3 days.
   *Done when:* `make lint test` passes on empty skeleton. *(Completed 2026-12-02: `backend/` layout with `business_agent` package, `uv` + Python 3.12, `ruff`/`mypy`/`pytest` green, `ADR-001`–`ADR-004` added.)*
 - [x] **P0.2 Local infra (S).** `docker-compose.yml`: Postgres 16 + pgvector, Redis, backend, worker, beat. Healthchecks.
   *Done when:* `docker compose up` yields healthy services. *(Completed 2026-12-03: `docker-compose.yml`, `.dockerignore`, and `infra/docker/backend.Dockerfile`; all 5 services healthy.)*
-- [ ] **P0.3 FastAPI skeleton (M).** App factory, settings (pydantic-settings), structured logging with `trace_id`, `/health`, error model, CORS, rate-limit middleware.
+- [x] **P0.3 FastAPI skeleton (M).** App factory, settings (pydantic-settings), structured logging with `trace_id`, `/health`, error model, CORS, rate-limit middleware. *(Completed 2026-12-07: `create_app`, `Settings`, JSON logger + `X-Trace-Id`, `ErrorResponse`, CORS, `RateLimitMiddleware`, `/health` & `/api/v1/health`, 8 tests green.)*
 - [ ] **P0.4 DB and migrations (M).** SQLAlchemy 2 + Alembic; migrate Section 5 core tables (user, CRM-lite, promises, invoices, memory, approvals, audit, llm_calls); enable RLS and test isolation.
   *Done when:* a test proves user A cannot read user B's rows through any repository.
 - [ ] **P0.5 Auth (M).** JWT + refresh, Google OAuth (minimal scopes first: identity only), audit-log middleware.

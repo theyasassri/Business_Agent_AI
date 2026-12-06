@@ -44,10 +44,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Placeholder until P0.3 (FastAPI) replaces this with uvicorn
-    command: ["python", "-c", "import time, business_agent; print('backend ready'); time.sleep(86400)"]
+    command: ["uvicorn", "business_agent.main:app", "--host", "0.0.0.0", "--port", "8000"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import business_agent"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
       interval: 10s
       timeout: 5s
       retries: 5

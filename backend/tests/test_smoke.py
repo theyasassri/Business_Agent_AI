@@ -1,7 +1,7 @@
-"""Smoke tests for P0.1 backend skeleton."""
+"""Smoke tests for backend package and FastAPI app factory."""
 
 import business_agent
-from business_agent.main import main
+from business_agent.main import app, create_app
 
 
 def test_package_import() -> None:
@@ -9,6 +9,7 @@ def test_package_import() -> None:
     assert business_agent is not None
 
 
-def test_main_callable(capsys: object) -> None:
-    """Verify main entrypoint runs without error."""
-    main()
+def test_app_factory_returns_fastapi_app() -> None:
+    """Verify app factory creates a configured FastAPI instance."""
+    created = create_app()
+    assert created.title == app.title
