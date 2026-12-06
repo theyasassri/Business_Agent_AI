@@ -6,10 +6,15 @@ authors = [
     { name = "Yasassri Ekanayake", email = "215715919+theyasassri@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic-settings>=2.6.0",
+    "uvicorn[standard]>=0.32.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.0",
     "mypy>=1.14.0",
     "pre-commit>=4.0.0",
     "pytest>=8.3.0",
