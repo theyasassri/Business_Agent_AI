@@ -1,0 +1,68 @@
+"""Database package exporting base, session helpers, models, and repositories."""
+
+from business_agent.database.base import Base, TimestampMixin
+from business_agent.database.models import (
+    Approval,
+    AuditLog,
+    Company,
+    Contact,
+    Deal,
+    DependencyEvent,
+    Invoice,
+    LLMCall,
+    Meeting,
+    MemoryChunk,
+    Payment,
+    Promise,
+    User,
+)
+from business_agent.database.repositories import (
+    ApprovalRepository,
+    AuditLogRepository,
+    CompanyRepository,
+    ContactRepository,
+    DealRepository,
+    InvoiceRepository,
+    MeetingRepository,
+    MemoryChunkRepository,
+    PromiseRepository,
+    UserRepository,
+)
+from business_agent.database.session import (
+    get_db,
+    get_engine,
+    get_session_factory,
+    set_current_user_id,
+)
+
+__all__ = [
+    "Approval",
+    "ApprovalRepository",
+    "AuditLog",
+    "AuditLogRepository",
+    "Base",
+    "Company",
+    "CompanyRepository",
+    "Contact",
+    "ContactRepository",
+    "Deal",
+    "DealRepository",
+    "DependencyEvent",
+    "Invoice",
+    "InvoiceRepository",
+    "LLMCall",
+    "Meeting",
+    "MeetingRepository",
+    "MemoryChunk",
+    "MemoryChunkRepository",
+    "Payment",
+    "Promise",
+    "PromiseRepository",
+    "TimestampMixin",
+    "User",
+    "UserRepository",
+    "get_db",
+    "get_engine",
+    "get_session_factory",
+    "set_current_user_id",
+]
