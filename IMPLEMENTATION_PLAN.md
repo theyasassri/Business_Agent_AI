@@ -473,8 +473,8 @@ Effort tags: S = under 0.5 day, M = about 1 day, L = 2-3 days.
 - [x] **P0.2 Local infra (S).** `docker-compose.yml`: Postgres 16 + pgvector, Redis, backend, worker, beat. Healthchecks.
   *Done when:* `docker compose up` yields healthy services. *(Completed 2026-12-03: `docker-compose.yml`, `.dockerignore`, and `infra/docker/backend.Dockerfile`; all 5 services healthy.)*
 - [x] **P0.3 FastAPI skeleton (M).** App factory, settings (pydantic-settings), structured logging with `trace_id`, `/health`, error model, CORS, rate-limit middleware. *(Completed 2026-12-07: `create_app`, `Settings`, JSON logger + `X-Trace-Id`, `ErrorResponse`, CORS, `RateLimitMiddleware`, `/health` & `/api/v1/health`, 8 tests green.)*
-- [ ] **P0.4 DB and migrations (M).** SQLAlchemy 2 + Alembic; migrate Section 5 core tables (user, CRM-lite, promises, invoices, memory, approvals, audit, llm_calls); enable RLS and test isolation.
-  *Done when:* a test proves user A cannot read user B's rows through any repository.
+- [x] **P0.4 DB and migrations (M).** SQLAlchemy 2 + Alembic; migrate Section 5 core tables (user, CRM-lite, promises, invoices, memory, approvals, audit, llm_calls); enable RLS and test isolation.
+  *Done when:* a test proves user A cannot read user B's rows through any repository. *(Completed 2026-12-13: SQLAlchemy 2 models + Alembic `0001_core_tables_and_rls` with `vector(768)` + `FORCE ROW LEVEL SECURITY` + `cos_app` role; live `upgrade`/`downgrade`/`upgrade` and RLS isolation test across all repositories green.)*
 - [ ] **P0.5 Auth (M).** JWT + refresh, Google OAuth (minimal scopes first: identity only), audit-log middleware.
 - [ ] **P0.6 LLM client (M).** Wrapper with: structured output + Pydantic validation, repair/retry, prompt registry with versions (`docs/prompts/*.md` or `backend/app/llm/prompts/`), prompt caching where supported, per-request cost/token logging to `llm_calls`, timeouts, model routing by env var, offline **mock LLM** for tests.
 - [ ] **P0.7 CI (S).** GitHub Actions: lint, type-check, unit + integration tests with service containers, dependency audit.

@@ -40,6 +40,9 @@ class Settings(BaseSettings):
 
     # Auth & Cryptographic Secrets
     JWT_SECRET: str = "change-me"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30, ge=1)
+    JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = Field(default=30, ge=1)
     RADAR_HMAC_SECRET: str = ""
     PASSPORT_SIGNING_KEY: str = ""
 
@@ -72,6 +75,12 @@ class Settings(BaseSettings):
     # External Integrations
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
+    GOOGLE_REDIRECT_URI: str = "http://localhost:8000/api/v1/auth/google/callback"
+    GOOGLE_OAUTH_SCOPES: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["openid", "email", "profile"]
+    )
+    GOOGLE_TOKEN_URL: str = "https://oauth2.googleapis.com/token"
+    GOOGLE_USERINFO_URL: str = "https://openidconnect.googleapis.com/v1/userinfo"
     TELEGRAM_BOT_TOKEN: str = ""
     TELEGRAM_WEBHOOK_SECRET: str = ""
 
@@ -90,7 +99,7 @@ class Settings(BaseSettings):
     MONTHLY_LLM_BUDGET_USD_FREE: float = Field(default=0.5, ge=0.0)
     MONTHLY_LLM_BUDGET_USD_PRO: float = Field(default=4.0, ge=0.0)
 
-    @field_validator("CORS_ORIGINS", "SUPPORTED_LANGUAGES", mode="before")
+    @field_validator("CORS_ORIGINS", "SUPPORTED_LANGUAGES", "GOOGLE_OAUTH_SCOPES", mode="before")
     @classmethod
     def _parse_comma_list(cls, value: object) -> object:
         if isinstance(value, str):

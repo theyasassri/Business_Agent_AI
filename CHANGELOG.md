@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **P0.4:** SQLAlchemy 2 ORM models (Section 5 core tables with `vector(EMBEDDING_DIMENSION)` HNSW index), Alembic migration `0001_core_tables_and_rls`, PostgreSQL `FORCE ROW LEVEL SECURITY` with non-superuser `cos_app` role, user-scoped repositories, and live RLS isolation test.
 - **P0.3:** FastAPI application skeleton (`create_app`), `pydantic-settings` configuration (`Settings`), structured JSON logging with `trace_id` propagation, standard `ErrorResponse` exception handlers, CORS, `RateLimitMiddleware`, `/health` and `/api/v1/health` endpoints, and 8 passing tests.
 - **P0.2:** Local Docker infrastructure (`docker-compose.yml`, `.dockerignore`, `infra/docker/backend.Dockerfile`) with PostgreSQL 16 + `pgvector`, Redis 7, `backend`, `worker`, and `beat` services and healthchecks.
 - **P0.1:** Monorepo directory layout (`backend/`, `web/`, `mobile/`, `eval/`, `research/`, `infra/`, `docs/adr/`).
