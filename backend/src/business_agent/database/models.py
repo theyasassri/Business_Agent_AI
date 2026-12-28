@@ -51,12 +51,28 @@ class User(Base, TimestampMixin):
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
+    google_sub: Mapped[str | None] = mapped_column(Text, unique=True, nullable=True)
     timezone: Mapped[str] = mapped_column(Text, nullable=False, default=_default_timezone)
     locale: Mapped[str] = mapped_column(Text, nullable=False, default=_default_locale)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default=_default_currency)
     working_hours: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     ideal_client_profile: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     plan: Mapped[str] = mapped_column(Text, nullable=False, default="free")
+
+
+class RefreshToken(Base, TimestampMixin):
+    """Hashed refresh token store for rotation and revocation."""
+
+    __tablename__ = "refresh_tokens"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    token_hash: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Company(Base, TimestampMixin):

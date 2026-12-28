@@ -14,6 +14,7 @@ from business_agent.database.models import (
     MemoryChunk,
     Payment,
     Promise,
+    RefreshToken,
     User,
 )
 from business_agent.database.repositories import (
@@ -26,6 +27,7 @@ from business_agent.database.repositories import (
     MeetingRepository,
     MemoryChunkRepository,
     PromiseRepository,
+    RefreshTokenRepository,
     UserRepository,
 )
 from business_agent.database.session import (
@@ -58,6 +60,8 @@ __all__ = [
     "Payment",
     "Promise",
     "PromiseRepository",
+    "RefreshToken",
+    "RefreshTokenRepository",
     "TimestampMixin",
     "User",
     "UserRepository",

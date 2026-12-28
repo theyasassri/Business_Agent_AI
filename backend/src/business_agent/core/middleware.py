@@ -4,13 +4,16 @@ import logging
 import time
 import uuid
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 from fastapi import Request, Response, status
+from sqlalchemy.orm import Session
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.types import ASGIApp
 
 from business_agent.core.errors import build_error_response
-from business_agent.core.logging import set_trace_id
+from business_agent.core.logging import get_trace_id, set_trace_id
+from business_agent.database import AuditLog, get_session_factory, set_current_user_id
 
 logger = logging.getLogger(__name__)
 
@@ -109,3 +112,49 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             )
 
         return await call_next(request)
+
+
+class AuditLogMiddleware(BaseHTTPMiddleware):
+    """Persist audit_log records for authenticated requests with trace_id."""
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        enabled: bool = True,
+        session_factory: Callable[[], Session] | None = None,
+    ) -> None:
+        super().__init__(app)
+        self.enabled = enabled
+        self._session_factory = session_factory
+
+    async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
+        response = await call_next(request)
+        if not self.enabled or getattr(request.state, "skip_audit", False):
+            return response
+
+        user_id = getattr(request.state, "user_id", None)
+        if user_id is None:
+            return response
+
+        factory = self._session_factory or get_session_factory()
+        try:
+            with factory() as session:
+                set_current_user_id(session, user_id)
+                session.add(
+                    AuditLog(
+                        user_id=user_id,
+                        actor="user",
+                        action=f"{request.method} {request.url.path}",
+                        payload={"status_code": response.status_code},
+                        trace_id=get_trace_id(),
+                    )
+                )
+                session.commit()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(
+                "Failed to write audit log entry",
+                extra={"error_type": type(exc).__name__},
+            )
+
+        return response

@@ -9,7 +9,11 @@ from business_agent.api.v1.router import api_v1_router
 from business_agent.config import Settings, get_settings
 from business_agent.core.errors import register_exception_handlers
 from business_agent.core.logging import configure_logging
-from business_agent.core.middleware import RateLimitMiddleware, TraceIDMiddleware
+from business_agent.core.middleware import (
+    AuditLogMiddleware,
+    RateLimitMiddleware,
+    TraceIDMiddleware,
+)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -40,6 +44,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         enabled=resolved_settings.RATE_LIMIT_ENABLED,
         max_requests=resolved_settings.RATE_LIMIT_REQUESTS,
         window_seconds=resolved_settings.RATE_LIMIT_WINDOW_SECONDS,
+    )
+    application.add_middleware(
+        AuditLogMiddleware,
+        enabled=True,
     )
     application.add_middleware(TraceIDMiddleware)
 

@@ -17,6 +17,7 @@ from business_agent.database.models import (
     Meeting,
     MemoryChunk,
     Promise,
+    RefreshToken,
     User,
 )
 from business_agent.database.session import set_current_user_id
@@ -125,3 +126,7 @@ class ApprovalRepository(ScopedRepository[Approval]):
 
 class AuditLogRepository(ScopedRepository[AuditLog]):
     model = AuditLog
+
+
+class RefreshTokenRepository(ScopedRepository[RefreshToken]):
+    model = RefreshToken
