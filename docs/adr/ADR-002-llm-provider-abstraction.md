@@ -10,7 +10,7 @@
 
 ## Decision
 
-Implement a provider-agnostic LLM abstraction under `backend/src/business_agent/llm/` (`base.py`, `factory.py`, `providers/`) driven by environment configuration (`LLM_PROVIDER`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `LLM_MODEL_MAIN`, `LLM_MODEL_FAST`, `LLM_MODEL_JUDGE`). Implement **Anthropic** as the first functional provider, keep provider-specific SDK code isolated in `providers/`, and validate all structured outputs against Pydantic schemas with repair/retry/fail-safe handling. Do not implement unused provider adapters prematurely.
+Implement a provider-agnostic LLM abstraction under `backend/src/business_agent/llm/` (`base.py`, `factory.py`, `client.py`, `prompts.py`, `providers/`) driven by environment configuration (`LLM_PROVIDER`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `LLM_MODEL_MAIN`, `LLM_MODEL_FAST`, `LLM_MODEL_JUDGE`). Implement **`mock`** (offline deterministic tests/CI) and **`gemini`** (Google AI Studio / Gemini REST API, zero-cost free-tier option for development) as the initial functional providers, keep provider-specific SDK/HTTP code isolated in `providers/`, and validate all structured outputs against Pydantic schemas with repair/retry/fail-safe handling. Do not implement unused provider adapters prematurely.
 
 ## Alternatives Considered
 
