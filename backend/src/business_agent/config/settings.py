@@ -47,10 +47,12 @@ class Settings(BaseSettings):
     PASSPORT_SIGNING_KEY: str = ""
 
     # LLM Configuration (provider-agnostic; models configured via env)
-    LLM_PROVIDER: Literal["anthropic", "openai", "gemini"] = "anthropic"
+    LLM_PROVIDER: Literal["mock", "gemini", "anthropic", "openai"] = "mock"
+    LLM_TIMEOUT_SECONDS: float = Field(default=30.0, gt=0.0)
     ANTHROPIC_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
+    GEMINI_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta"
     LLM_MODEL_MAIN: str = ""
     LLM_MODEL_FAST: str = ""
     LLM_MODEL_JUDGE: str = ""

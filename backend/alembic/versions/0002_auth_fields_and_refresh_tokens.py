@@ -11,7 +11,7 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
-revision: str = "0002_auth_fields_and_refresh_tokens"
+revision: str = "0002_auth_refresh_tokens"
 down_revision: str | Sequence[str] | None = "0001_core_tables_and_rls"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
