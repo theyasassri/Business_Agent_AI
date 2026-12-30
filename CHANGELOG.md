@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **P0.7:** GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `ruff` lint/format, `mypy`, `alembic upgrade head`, `pytest` against PostgreSQL 16 (`pgvector`) and Redis 7 service containers, and `pip-audit` vulnerability scanning.
 - **P0.6:** Provider-agnostic `LLMClient` (`MockLLMProvider` + `GeminiLLMProvider` REST adapter), versioned `PromptRegistry` (`json_repair:v1`), Pydantic structured-output repair/retry/fail-safe loop, response caching, env-driven model routing, `llm_calls` persistence, and `ADR-002` update.
 - **P0.5:** JWT access + refresh token rotation (`pwdlib[argon2]`, `pyjwt`), `0002_auth_refresh_tokens` Alembic migration with RLS, Google OAuth minimal-scope callback, `/api/v1/me/export`, `DELETE /api/v1/me`, `AuditLogMiddleware`, and full auth integration tests.
 - **P0.4:** SQLAlchemy 2 ORM models (Section 5 core tables with `vector(EMBEDDING_DIMENSION)` HNSW index), Alembic migration `0001_core_tables_and_rls`, PostgreSQL `FORCE ROW LEVEL SECURITY` with non-superuser `cos_app` role, user-scoped repositories, and live RLS isolation test.

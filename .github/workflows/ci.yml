@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main, setup, "feat/**"]
+  pull_request:
+    branches: [main, setup]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend Lint, Typecheck & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: cos
+          POSTGRES_PASSWORD: cos
+          POSTGRES_DB: cos
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U cos -d cos"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      ENV: test
+      LLM_PROVIDER: mock
+      DATABASE_URL: postgresql+psycopg://cos:cos@localhost:5432/cos
+      TEST_DATABASE_URL: postgresql+psycopg://cos:cos@localhost:5432/cos
+      REDIS_URL: redis://localhost:6379/0
+      JWT_SECRET: ci-test-only-super-secret-jwt-key-32-bytes
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install Python 3.12 and dependencies
+        run: uv sync --frozen
+
+      - name: Lint (ruff check)
+        run: uv run ruff check src tests alembic
+
+      - name: Format check (ruff format)
+        run: uv run ruff format --check src tests alembic
+
+      - name: Typecheck (mypy)
+        run: uv run mypy src
+
+      - name: Run Alembic migrations
+        run: uv run alembic upgrade head
+
+      - name: Run unit and integration tests
+        run: uv run pytest -v
+
+      - name: Export pinned dependencies for audit
+        run: uv export --frozen --no-hashes --no-emit-project -o /tmp/requirements.txt
+
+      - name: Dependency vulnerability audit (pip-audit)
+        run: uvx pip-audit -r /tmp/requirements.txt
