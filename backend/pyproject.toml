@@ -20,6 +20,11 @@ dependencies = [
     "uvicorn[standard]>=0.32.0",
 ]
 
+[project.optional-dependencies]
+embeddings = [
+    "sentence-transformers>=3.3.0",
+]
+
 [dependency-groups]
 dev = [
     "httpx>=0.28.0",
@@ -55,4 +60,4 @@ packages = ["business_agent"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", ".."]

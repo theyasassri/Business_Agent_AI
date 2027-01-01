@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     LLM_MODEL_JUDGE: str = ""
 
     # Embeddings
-    EMBEDDING_PROVIDER: Literal["local", "hosted"] = "local"
+    EMBEDDING_PROVIDER: Literal["local", "mock", "hosted"] = "local"
     EMBEDDING_MODEL: str = "intfloat/multilingual-e5-base"
     EMBEDDING_DIMENSION: int = Field(default=768, ge=1)
 
