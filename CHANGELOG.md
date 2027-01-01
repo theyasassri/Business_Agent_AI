@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **P1.2:** Promise extractor (`business_agent.agents.promise_tracker`, `business_agent.schemas.promises`, `promise_extract:v1` prompt) with `<UNTRUSTED_TEXT>` isolation, verbatim evidence-span verification, deterministic timezone-aware relative-date resolution (`resolve_due_date`), strength classification, and 10-transcript test suite.
 - **P1.1:** Business Memory layer (`business_agent.memory`): semantic chunker with exact source offsets, E5-prefixed local/mock embedding providers (`intfloat/multilingual-e5-base`, dim `768`), hybrid `pgvector` + keyword + recency retrieval, `MemoryContext` builder, and Acme RLS retrieval test.
 - **P0.8:** Evaluation harness skeleton (`eval/datasets.py`, `eval/metrics.py`, `eval/registry.py`, `eval/regression.py`, `eval/DATASETS.md`), `Makefile` `eval-smoke` target, CI coverage of `eval/`, and unit tests.
 - **P0.7:** GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `ruff` lint/format, `mypy`, `alembic upgrade head`, `pytest` against PostgreSQL 16 (`pgvector`) and Redis 7 service containers, and `pip-audit` vulnerability scanning.
