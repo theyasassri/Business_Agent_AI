@@ -66,10 +66,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Placeholder until P1.5 (Celery) replaces this with celery worker
-    command: ["python", "-c", "import time, business_agent; print('worker ready'); time.sleep(86400)"]
+    command: ["celery", "-A", "business_agent.workers.celery_app:celery_app", "worker", "--loglevel=info"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import business_agent"]
+      test: ["CMD", "python", "-c", "import business_agent.workers"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -89,10 +88,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Placeholder until P1.5 (Celery Beat) replaces this with celery beat
-    command: ["python", "-c", "import time, business_agent; print('beat ready'); time.sleep(86400)"]
+    command: ["celery", "-A", "business_agent.workers.celery_app:celery_app", "beat", "--loglevel=info"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import business_agent"]
+      test: ["CMD", "python", "-c", "import business_agent.workers"]
       interval: 10s
       timeout: 5s
       retries: 5
