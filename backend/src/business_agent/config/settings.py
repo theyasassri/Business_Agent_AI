@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     SUPPORTED_LANGUAGES: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["en", "si", "ta"]
     )
+    QUIET_HOURS_START: str = "22:00"
+    QUIET_HOURS_END: str = "07:00"
+    REMINDER_SCAN_INTERVAL_SECONDS: int = Field(default=300, ge=10)
 
     # Speech-to-Text
     STT_PROVIDER: str = ""
