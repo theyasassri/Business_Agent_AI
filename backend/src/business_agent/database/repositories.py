@@ -17,6 +17,7 @@ from business_agent.database.models import (
     Meeting,
     MemoryChunk,
     Promise,
+    PromiseEvent,
     RefreshToken,
     User,
 )
@@ -110,6 +111,10 @@ class MeetingRepository(ScopedRepository[Meeting]):
 
 class PromiseRepository(ScopedRepository[Promise]):
     model = Promise
+
+
+class PromiseEventRepository(ScopedRepository[PromiseEvent]):
+    model = PromiseEvent
 
 
 class InvoiceRepository(ScopedRepository[Invoice]):

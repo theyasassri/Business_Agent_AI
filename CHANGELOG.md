@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **P1.4:** Promise lifecycle service (`state_machine.py`, `lifecycle.py`), `PromiseEvent` ORM model + Alembic RLS migration `0003_promise_events`, fuzzy + embedding deduplication, `/api/v1/promises` endpoints (`GET`, `POST`, `/{id}/confirm`, `PATCH`), and exhaustive transition + DB/API tests.
 - **P1.3:** Promise annotation dataset & IAA tooling (`eval/data/promises/README.md`, `gold_v1.jsonl` with 20 verbatim-verified `en`/`si`/`ta` transcripts, `annotator_b_subset.jsonl` 10-item second-annotator subset, `eval/agreement.py` with Cohen's kappa and span F1, and dataset validation tests).
 - **P1.2:** Promise extractor (`business_agent.agents.promise_tracker`, `business_agent.schemas.promises`, `promise_extract:v1` prompt) with `<UNTRUSTED_TEXT>` isolation, verbatim evidence-span verification, deterministic timezone-aware relative-date resolution (`resolve_due_date`), strength classification, and 10-transcript test suite.
 - **P1.1:** Business Memory layer (`business_agent.memory`): semantic chunker with exact source offsets, E5-prefixed local/mock embedding providers (`intfloat/multilingual-e5-base`, dim `768`), hybrid `pgvector` + keyword + recency retrieval, `MemoryContext` builder, and Acme RLS retrieval test.
